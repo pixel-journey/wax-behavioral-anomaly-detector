@@ -16,14 +16,15 @@ The course is [EDUCATION.md](EDUCATION.md) (beginner, intermediate, masterclass)
 | scripted 60 s demo (28) | anomalyScore `98`, level `high`, flags `near-zero-variance` and `high-anomaly` |
 | organic demo (28) | anomalyScore `56`, level `elevated`, flag `neutral` |
 | sample shorter than 5 | score `25` |
+| `compareAnomalies(scripted, organic)` | scoreDelta `42`, aHigher true |
 | perfectly regular series | capped at `98`. The +20 for near-zero std-dev cannot push it to 100. |
 
 ## What is in the repo
 
 | Piece | Role |
 | --- | --- |
-| `examples/engines.ts` | intervals, stats, anomaly formula, flags, demos |
-| `examples/engines.test.ts` | scripted high, organic lower |
+| `examples/engines.ts` | intervals, stats, anomaly formula, flags, demos, **compare** |
+| `examples/engines.test.ts` | scripted high, organic lower, compare |
 | `examples/live/` | optional Hyperion helpers (not in unit tests) |
 | `app/page.tsx` | interactive demo |
 | Docs | EDUCATION · POLICY · ARCHITECTURE · VERIFICATION-LOG |
@@ -48,7 +49,7 @@ npm run dev
 
 ## Related
 
-- `wax-organic-activity-fingerprinter`
+- `wax-organic-activity-fingerprinter` (inverse: high CV → higher HCI)
 - `wax-temporal-behavior-heatmap`
 
 MIT — Pixel Journey
