@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  compareAnomalies,
   demoOrganicTimestamps,
   demoScriptedTimestamps,
   detectAnomalies,
@@ -22,5 +23,14 @@ describe("detectAnomalies", () => {
 
   it("forces a sample shorter than 5 to 25", () => {
     expect(detectAnomalies([1_000, 1_060, 1_120]).anomalyScore).toBe(25);
+  });
+
+  it("compareAnomalies ranks scripted above organic on demos", () => {
+    const row = compareAnomalies(
+      demoScriptedTimestamps(28),
+      demoOrganicTimestamps(28)
+    );
+    expect(row.aHigher).toBe(true);
+    expect(row.scoreDelta).toBe(42);
   });
 });
