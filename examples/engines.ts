@@ -147,6 +147,29 @@ export function detectAnomalies(
   };
 }
 
+/**
+ * Educational side-by-side of two series (e.g. scripted vs organic demos).
+ * Does not claim either series is a real account.
+ */
+export function compareAnomalies(
+  a: ActionTimestamp[],
+  b: ActionTimestamp[]
+): {
+  a: AnomalyResult;
+  b: AnomalyResult;
+  scoreDelta: number;
+  aHigher: boolean;
+} {
+  const fa = detectAnomalies(a);
+  const fb = detectAnomalies(b);
+  return {
+    a: fa,
+    b: fb,
+    scoreDelta: fa.anomalyScore - fb.anomalyScore,
+    aHigher: fa.anomalyScore > fb.anomalyScore,
+  };
+}
+
 export function demoOrganicTimestamps(count = 28): ActionTimestamp[] {
   const out: ActionTimestamp[] = [];
   let t = 1_700_000_000;
