@@ -7,6 +7,8 @@
 
 **Real code:** `npm test`. **Does not** ban or treat the score as proof.
 
+Seven exact gaps score `80`. Eight are capped at `98`. A standard deviation of `2` stays at `80`. A spread-out sample of `29` scores `20` and `30` scores `25`. [EIGHT-GAPS.md](EIGHT-GAPS.md).
+
 The course is [EDUCATION.md](EDUCATION.md) (beginner, intermediate, masterclass).
 
 ## What is true (executed)
@@ -18,6 +20,8 @@ The course is [EDUCATION.md](EDUCATION.md) (beginner, intermediate, masterclass)
 | sample shorter than 5 | score `25` |
 | `compareAnomalies(scripted, organic)` | scoreDelta `42`, aHigher true |
 | perfectly regular series | capped at `98`. The +20 for near-zero std-dev cannot push it to 100. |
+| `7` exact gaps | score `80`. `8` exact gaps are capped at `98`. A std-dev of `2` stays at `80`. |
+| spread-out sample | `29` scores `20`. `30` scores `25`. |
 
 ## What is in the repo
 
